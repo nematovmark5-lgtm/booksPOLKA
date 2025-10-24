@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книжная полка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Страница входа -->
+        <div id="auth-page" class="page active">
+            <div class="auth-container">
+                <h1>📚 Книжная полка</h1>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showLoginForm()">Вход</button>
+                    <button class="tab-btn" onclick="showRegisterForm()">Регистрация</button>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <h2>Вход в систему</h2>
+                    <input type="text" id="login-username" placeholder="Имя пользователя" required>
+                    <input type="password" id="login-password" placeholder="Пароль" required>
+                    <button type="submit">Войти</button>
+                    <div class="error-message" id="login-error"></div>
+                </form>
+                
+                <form id="register-form" class="auth-form hidden">
+                    <h2>Регистрация</h2>
+                    <input type="text" id="register-username" placeholder="Имя пользователя" required>
+                    <input type="password" id="register-password" placeholder="Пароль" required>
+                    <input type="password" id="register-password-confirm" placeholder="Повторите пароль" required>
+                    <button type="submit">Зарегистрироваться</button>
+                    <div class="error-message" id="register-error"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Главная страница -->
+        <div id="main-page" class="page">
+            <header>
+                <h1>📚 Книжная полка</h1>
+                <div class="user-info">
+                    <span id="username-display"></span>
+                    <button onclick="logout()" class="logout-btn">Выход</button>
+                </div>
+            </header>
+
+            <nav class="main-nav">
+                <button class="nav-btn active" onclick="showSection('my-shelf')">Моя полка</button>
+                <button class="nav-btn" onclick="showSection('common-shelf')">Общая полка</button>
+                <button class="nav-btn" onclick="showSection('trade')">Обмен книгами</button>
+                <button class="nav-btn" onclick="showSection('offers')">Предложения</button>
+            </nav>
+
+            <!-- Моя полка -->
+            <section id="my-shelf" class="content-section active">
+                <h2>Моя полка (макс. 8 книг)</h2>
+                <div id="my-books-list" class="books-grid"></div>
+            </section>
+
+            <!-- Общая полка -->
+            <section id="common-shelf" class="content-section">
+                <h2>Общая полка</h2>
+                <p class="info">Здесь вы можете взять книги для своей полки</p>
+                <div id="common-books-list" class="books-grid"></div>
+            </section>
+
+            <!-- Обмен книгами -->
+            <section id="trade" class="content-section">
+                <h2>Обмен книгами</h2>
+                <p class="info">Выберите пользователя и предложите обмен</p>
+                <div id="users-list" class="users-grid"></div>
+            </section>
+
+            <!-- Предложения обмена -->
+            <section id="offers" class="content-section">
+                <h2>Предложения обмена</h2>
+                <div class="offers-tabs">
+                    <button class="tab-btn active" onclick="showOffersTab('incoming')">Входящие</button>
+                    <button class="tab-btn" onclick="showOffersTab('outgoing')">Исходящие</button>
+                </div>
+                <div id="incoming-offers" class="offers-list"></div>
+                <div id="outgoing-offers" class="offers-list hidden"></div>
+            </section>
+        </div>
+
+        <!-- Модальное окно чтения книги -->
+        <div id="reader-modal" class="modal">
+            <div class="modal-content reader">
+                <button class="close-btn" onclick="closeReader()">&times;</button>
+                <div class="reader-header">
+                    <h2 id="reader-title"></h2>
+                    <p id="reader-author"></p>
+                </div>
+                <div class="reader-body" id="reader-content"></div>
+                <iframe id="pdf-viewer" style="display: none; width: 100%; height: 100%; border: none;"></iframe>
+                <div class="reader-footer">
+                    <span id="reader-pages"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно предложения обмена -->
+        <div id="trade-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeTrade()">&times;</button>
+                <h2>Предложить обмен</h2>
+                <div class="trade-form">
+                    <div class="trade-section">
+                        <h3>Вы предлагаете:</h3>
+                        <select id="offer-my-book">
+                            <option value="">Выберите книгу</option>
+                        </select>
+                    </div>
+                    <div class="trade-arrow">⇄</div>
+                    <div class="trade-section">
+                        <h3>Вы хотите:</h3>
+                        <select id="offer-their-book">
+                            <option value="">Выберите книгу</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="submitTradeOffer()" class="submit-btn">Отправить предложение</button>
+                <div class="error-message" id="trade-error"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
